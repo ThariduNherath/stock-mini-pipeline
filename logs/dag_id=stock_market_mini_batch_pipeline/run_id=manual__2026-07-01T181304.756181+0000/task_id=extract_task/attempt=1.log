@@ -1,0 +1,26 @@
+[2026-07-01T18:13:06.490+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-07-01T18:13:06.520+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: stock_market_mini_batch_pipeline.extract_task manual__2026-07-01T18:13:04.756181+00:00 [queued]>
+[2026-07-01T18:13:06.526+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: stock_market_mini_batch_pipeline.extract_task manual__2026-07-01T18:13:04.756181+00:00 [queued]>
+[2026-07-01T18:13:06.528+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-07-01T18:13:06.536+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): extract_task> on 2026-07-01 18:13:04.756181+00:00
+[2026-07-01T18:13:06.544+0000] {standard_task_runner.py:64} INFO - Started process 331 to run task
+[2026-07-01T18:13:06.547+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'stock_market_mini_batch_pipeline', 'extract_task', 'manual__2026-07-01T18:13:04.756181+00:00', '--job-id', '69', '--raw', '--subdir', 'DAGS_FOLDER/stock_pipeline_dag.py', '--cfg-path', '/tmp/tmp05tfded9']
+[2026-07-01T18:13:06.551+0000] {standard_task_runner.py:91} INFO - Job 69: Subtask extract_task
+[2026-07-01T18:13:06.609+0000] {task_command.py:426} INFO - Running <TaskInstance: stock_market_mini_batch_pipeline.extract_task manual__2026-07-01T18:13:04.756181+00:00 [running]> on host c5813f4adb73
+[2026-07-01T18:13:06.691+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='stock-pipeline' AIRFLOW_CTX_DAG_ID='stock_market_mini_batch_pipeline' AIRFLOW_CTX_TASK_ID='extract_task' AIRFLOW_CTX_EXECUTION_DATE='2026-07-01T18:13:04.756181+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-01T18:13:04.756181+00:00'
+[2026-07-01T18:13:06.694+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-07-01T18:13:09.846+0000] {base.py:126} ERROR - Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+[2026-07-01T18:13:11.024+0000] {history.py:210} ERROR - $AAPL: possibly delisted; No price data found  (period=5d)
+[2026-07-01T18:13:11.025+0000] {logging_mixin.py:188} INFO - [extract] No data for AAPL. Skipping.
+[2026-07-01T18:13:12.239+0000] {base.py:126} ERROR - Failed to get ticker 'TSLA' reason: Expecting value: line 1 column 1 (char 0)
+[2026-07-01T18:13:13.461+0000] {history.py:210} ERROR - $TSLA: possibly delisted; No price data found  (period=5d)
+[2026-07-01T18:13:13.462+0000] {logging_mixin.py:188} INFO - [extract] No data for TSLA. Skipping.
+[2026-07-01T18:13:14.733+0000] {base.py:126} ERROR - Failed to get ticker 'GOOG' reason: Expecting value: line 1 column 1 (char 0)
+[2026-07-01T18:13:16.014+0000] {history.py:210} ERROR - $GOOG: possibly delisted; No price data found  (period=5d)
+[2026-07-01T18:13:16.015+0000] {logging_mixin.py:188} INFO - [extract] No data for GOOG. Skipping.
+[2026-07-01T18:13:16.029+0000] {python.py:237} INFO - Done. Returned value was: []
+[2026-07-01T18:13:16.029+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-07-01T18:13:16.048+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=stock_market_mini_batch_pipeline, task_id=extract_task, run_id=manual__2026-07-01T18:13:04.756181+00:00, execution_date=20260701T181304, start_date=20260701T181306, end_date=20260701T181316
+[2026-07-01T18:13:16.068+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-07-01T18:13:16.087+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-07-01T18:13:16.089+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

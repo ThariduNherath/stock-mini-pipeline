@@ -1,0 +1,6 @@
+yfinance==0.2.40
+pandas==2.1.4
+SQLAlchemy==1.4.52
+psycopg2-binary==2.9.9
+python-dotenv==1.0.1
+requests==2.31.0
